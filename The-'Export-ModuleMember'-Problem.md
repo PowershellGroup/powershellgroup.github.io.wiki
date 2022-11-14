@@ -14,7 +14,7 @@ function ConvertTo-QueryParameters {
 }
 ```
 
-Now at the end of your .psm1 file, after loading all the functions, you can import only the function without the attribute
+Now at the end of your .psm1 file, after loading all the functions, you can import only the functions without the attribute
 ```pwsh
 Get-Command -Module $ExecutionContext.SessionState.Module 
 | Where-Object { "Internal" -notin $_.ScriptBlock.Ast.Body.ParamBlock.Attributes.TypeName.FullName } 
