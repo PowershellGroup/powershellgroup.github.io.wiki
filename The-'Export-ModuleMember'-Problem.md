@@ -1,7 +1,7 @@
-I have got a pretty nice solution to the "Export-ModuleMember" problem which my OCD ofter faces.
-Problem is, that the declaration of a function is separated from the "Export-ModuleMember" command, which make a module harder to maintain, as you have to check the functions you export on every rename or addition/removal
+I have got a pretty nice solution to the "Export-ModuleMember" problem which my OCD often faces.
+Problem is, that the declaration of a function is separated from the "Export-ModuleMember" command, which makes a module harder to maintain, as you have to check the functions you export on every rename or addition/removal.
 
-Soltuon is to 'invent' an attribute in your psm1 file: 
+A soltion is to 'invent' an attribute in your psm1 file: 
 ```ps
 class InternalAttribute : System.Attribute {}
 ```
@@ -14,7 +14,7 @@ function ConvertTo-QueryParameters {
 }
 ```
 
-now at the end of your psm1 file, after loading all the functions, you can import only the function without the attribute
+Now at the end of your .psm1 file, after loading all the functions, you can import only the function without the attribute
 ```ps
 Get-Command -Module $ExecutionContext.SessionState.Module 
 | Where-Object { "Internal" -notin $_.ScriptBlock.Ast.Body.ParamBlock.Attributes.TypeName.FullName } 
